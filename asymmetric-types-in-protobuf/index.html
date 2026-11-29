@@ -293,20 +293,9 @@ message SearchRequest {
       </figcaption>
     </figure>
 
-
-    <p>In 2022, I joined <a href="https://www.canva.com/about/">Canva</a>. 
-      For the next 3 years I worked on, for all intents and purposes, a hard fork of Protocol Buffers. This fork was locked to <a href="https://protobuf.dev/programming-guides/proto2/"><i>proto2</i></a> syntax, preserving
-      the <code>required</code> and <code>optional</code> labels while adding a set of <i>"Safe proto evolution extensions"</i>. This, along with a custom compatibility checker, almost entirely eliminated API and RPC compatibility issues at Canva.</p>
-
-    <p>
-      In light of this, I view the <i>proto3</i> changes to be one of software engineering's <i>"throwing the baby out with the bathwater"</i> moments, and generally a bad decision. I am writing this article to show that that some small extensions to <a href="https://protobuf.dev/programming-guides/proto2/"><i>proto2</i></a> or <a href="https://protobuf.dev/editions/overview/">Protobuf Editions</a> (and more broadly, any mature IDL, like <a href="https://thrift.apache.org/">Thrift</a> or <a href="https://smithy.io/2.0/index.html">Smithy</a>, etc.) can expand backwards compatibility guarantees. Ideally, <a href="https://buf.build/">Buf</a> would introduce similar changes into <a href="https://protovalidate.com/">Protovalidate</a> and the <a href="https://buf.build/docs/breaking/"><code>buf breaking</code> compatibiity checker.</a>.
-    </p>
-
-    <h3><a id="why-should-we-want-required" href="#why-we-should-want-required"></a>Why we should want <code>required</code></h3>
-
     <p>
 
-    <i>proto3</i> shifts the responsibility to reject payloads with missing data out of the IDL instance deserialization logic into domain logic. Because of this, you will see the following convention <a href="https://github.com/search?q=%22%2F%2F+required%22+language%3A%22Protocol+Buffers%22+&type=code">littered throughout <i>proto3</i>-using codebases</a> as a reminder to perform this validation:
+    Thus, <i>proto3</i> shifted the responsibility to reject payloads with missing data out of the IDL instance deserialization logic into domain logic, rejecting a <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">"parse, don't validate"</a> philosophy. Because of this, you will see the following convention <a href="https://github.com/search?q=%22%2F%2F+required%22+language%3A%22Protocol+Buffers%22+&type=code">littered throughout <i>proto3</i>-using codebases</a> as a reminder to perform this validation:
 
     </p>
     <pre><code>message ButtonPressRequest {
@@ -317,9 +306,14 @@ message SearchRequest {
   uint32 duration_ms = 2;
 }</code></pre>
 
+    <p>In 2022, I joined <a href="https://www.canva.com/about/">Canva</a>. 
+      For the next 3 years I worked on, for all intents and purposes, a hard fork of Protocol Buffers. This fork was locked to <a href="https://protobuf.dev/programming-guides/proto2/"><i>proto2</i></a> syntax, preserving
+      the <code>required</code> and <code>optional</code> labels while adding a set of <i>"Safe proto evolution extensions"</i>. This, along with a custom compatibility checker, almost entirely eliminated API and RPC compatibility issues at Canva.</p>
+
     <p>
-      Thus, the design of a <i>proto3</i> stands as a rejection of a <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">"parse, don't validate"</a> philosophy.
+      In light of this, I view the <i>proto3</i> changes to be one of software engineering's <i>"throwing the baby out with the bathwater"</i> moments, and generally a bad decision. I am writing this article to show that that some small extensions to <a href="https://protobuf.dev/programming-guides/proto2/"><i>proto2</i></a> or <a href="https://protobuf.dev/editions/overview/">Protobuf Editions</a> (and more broadly, any mature IDL, like <a href="https://thrift.apache.org/">Thrift</a> or <a href="https://smithy.io/2.0/index.html">Smithy</a>, etc.) can expand backwards compatibility guarantees. Ideally, <a href="https://buf.build/">Buf</a> would introduce similar changes into <a href="https://protovalidate.com/">Protovalidate</a> and the <a href="https://buf.build/docs/breaking/"><code>buf breaking</code> compatibility checker.</a>.
     </p>
+
       
 
     <!-- <p>
