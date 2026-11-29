@@ -19,7 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/leader-line-new@1.1.9/leader-line.min.js"></script>
 
   <!-- TODO: Restore -->
-  <!-- <link rel="stylesheet" href="https://esm.sh/jsr/@celine/libertine@26.0.0/libertine.css" /> -->
+  <link rel="stylesheet" href="https://esm.sh/jsr/@celine/libertine@26.0.0/libertine.css" />
 
   <link rel="stylesheet" href="https://esm.sh/jsr/@celine/celine@7.0.1/cell.css" />
 
@@ -1499,18 +1499,11 @@ message GetUserResponse {
     <p>I feel this rather common pattern is an unfortunate rejection of a <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">"parse, don't validate"</a> philosophy.</p>
     -->
 
-    <h3><a id="tristates" href="#tristates"></a>Tristates</h3>
-
-    <p>TODO: a differentiation between absence and non-recognition</p>
-
     <h3><a id="currently-unsupported" href="currently-unsupported"></a>Asymmetric types that could be supported</h3>
 
-
-
-
-
+    <!-- TODO: need triple cross -->
     <h4><a id="constructor-required-deserialization-optional"
-        href="#constructor-required-deserialization-optional"></a>"constructor required deserialization optional"</h4>
+        href="#constructor-required-deserialization-optional"></a>"constructor required deserialization optional"<sup><a id="fnref:3" href="#fn:3">†</a></sup></h4>
 
 
     <!-- <p>Let's say the restrictions associated with the use of an <a href="#explicit-field-defaults">explicit field default</a> are too much: what are we to do?
@@ -1523,10 +1516,8 @@ message GetUserResponse {
     <!-- <p>As stated before, I strongly believe the removal of <code>optional</code> was unnecessary, and an additional asymmetric label should have been
       added instead.</p> -->
 
-    <p>Thus, the second, less common type of asymmetric type we'll look at is a "constructor required deserialization optional" type.</p>
+    <!-- <p>Thus, the second, less common type of asymmetric type we'll look at is a "constructor required deserialization optional" type.</p> -->
 
-    <!-- TODO: need triple cross -->
-    <sup><a id="fnref:3" href="#fn:3">†</a></sup> label.</p> 
 
     <aside>
       <p id="fn:3">
@@ -1534,11 +1525,10 @@ message GetUserResponse {
       </p>
     </aside>
       
-    <p>In <a href="https://github.com/stepchowfun/typical#required-optional-and-asymmetric-fields">Typical</a> adding the <code>asymmetric</code> label to a field generates code treats the field as required in the constructor, such that it must be parameterized, whilst treating it as optional in its deserializer and by public field access.
+    <p>In the <a href="https://github.com/stepchowfun/typical#required-optional-and-asymmetric-fields">Typical</a> IDL, adding the <code>asymmetric</code> label to a field generates code that treats the field as required in the constructor, such that it must be parameterized, whilst treating it as optional in its deserializer and by public field access.
 
 
-      <!-- TODO: should we explicit `required` syntax? Does Typical support that? -->
-    <p>Using the example from Typical README, we can see that by first adding field <code>from</code> with an<code>asymmetric</code> label, we can safely evolve it it to a (labelless) required.</p>
+    <p>Using the example from Typical README, we can see that by first adding the field <code>from</code> with an<code>asymmetric</code> label, we can safely evolve it it to a (labelless) required.</p>
 
     <figure class="semifullwidth">
       <div class="container-3-col" id="required">
@@ -1634,11 +1624,12 @@ How wonderful! Using <code>asymmetric</code> as this intermediate stage admits:
 <ul>
   <li>safe evolution from <code>optional</code> to <code>required</code></li>
   <li>safe evolution <code>required</code> to <code>optional</code></li>
+  <li>safe addition of a <code>required</code> field</li>
   <li>safe removal of a <code>required</code> field</li>
 </ul>
 
 <p>
-  Before moving on, I think it's worth looking at what <code>asymmetric</code> does to the generated Rust code:
+  Let's look at what the <code>asymmetric</code> label does to the generated Rust code:
 </p>
 
 
@@ -1649,6 +1640,9 @@ How wonderful! Using <code>asymmetric</code> as this intermediate stage admits:
     body: String = 2
 }</code></pre>
 
+<p>
+generates
+</p>
 
 <pre data-lang="rust"><code>pub struct SendEmailRequestOut {
     pub to: String,
