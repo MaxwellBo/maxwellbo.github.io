@@ -256,14 +256,13 @@
     }
 
     async function fetchBracelet(id) {
-      const response = await fetch(`friendship2/bracelets/${encodeURIComponent(id)}.json`);
+      const response = await fetch('friendship2/bracelets.json');
+      const bracelet = response.ok && (await response.json()).find((b) => b.id === id);
 
-      if (!response.ok) {
+      if (!bracelet) {
         alert('failed to fetch bracelet. please check the ID and try again (｡╯︵╰｡)');
         return;
       }
-
-      const bracelet = await response.json();
       // set the title
       document.title = bracelet.content;
 
