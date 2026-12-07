@@ -199,9 +199,13 @@
       </div>
     </div>
 
-    <input type="text" id="creator" placeholder="your name (required)" required />
-    <input type="text" id="recipient" placeholder="recipient's name (required)" required />
-    <button id="tie-button" onclick="tieBracelet()">tie bracelet</button>
+    <p>
+      <i>val.town shut down, so new bracelets can't be tied anymore (｡•́︿•̀｡)
+      you can still play with the beads, and all the bracelets people made are archived below ♡</i>
+    </p>
+    <input type="text" id="creator" placeholder="your name (required)" disabled />
+    <input type="text" id="recipient" placeholder="recipient's name (required)" disabled />
+    <button id="tie-button" onclick="tieBracelet()" disabled>tie bracelet</button>
   </section>
 
   <section>
@@ -247,49 +251,12 @@
       document.getElementById('rightTextPath').textContent = rightTextPath.slice(0, -1);
     }
 
-    async function tieBracelet() {
-      const leftText = document.getElementById('leftTextPath').textContent;
-      const rightText = document.getElementById('rightTextPath').textContent;
-      const creator = document.getElementById('creator').value;
-      const recipient = document.getElementById('recipient').value;
-      const fullText = leftText + rightText;
-
-      if (!creator || !recipient) {
-        alert('please tell me your name and the recipient\'s name (｡•́︿•̀｡)');
-        return;
-      }
-
-      // explain that bracelet is being tied and to wait
-      alert('tying bracelet... please wait (´･ᴗ･ ` )');
-
-      // Send the POST request
-      const response = await fetch('https://mbo-friendship2.web.val.run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          content: fullText,
-          creator,
-          recipient,
-          plea: "please don't abuse this, i'm just trying to make something fun (｡•́︿•̀｡)"
-        })
-      });
-
-      if (!response.ok) {
-        alert('failed to tie bracelet. please try again (｡•́︿•̀｡)');
-        return;
-      }
-
-      const responseData = await response.json();
-      alert(`bracelet tied!!! ＼(≧▽≦)／ ID: ${responseData.id}`);
-
-      // redirect to the new bracelet
-      window.location.href = `friendship2.html?id=${responseData.id}`;
+    function tieBracelet() {
+      alert('val.town shut down, so new bracelets can\'t be tied anymore (｡•́︿•̀｡)');
     }
 
     async function fetchBracelet(id) {
-      const response = await fetch(`https://mbo-friendship2.web.val.run?id=${id}`, {
-        method: 'GET'
-      });
+      const response = await fetch(`friendship2/bracelets/${encodeURIComponent(id)}.json`);
 
       if (!response.ok) {
         alert('failed to fetch bracelet. please check the ID and try again (｡╯︵╰｡)');
@@ -339,9 +306,7 @@
     }
 
     async function fetchBracelets() {
-      const response = await fetch('https://mbo-friendship2.web.val.run', {
-        method: 'GET'
-      });
+      const response = await fetch('friendship2/bracelets.json');
 
       if (!response.ok) {
         alert('Failed to fetch bracelets. Please try again.');
