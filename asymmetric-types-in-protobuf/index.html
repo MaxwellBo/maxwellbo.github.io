@@ -1671,6 +1671,18 @@ pub struct SendEmailRequestIn {
     }
 }</code></pre>
 
+<p>
+  The generated types also determine what crosses an RPC boundary. Sending a request takes the <code>SendEmailRequestOut</code> form, while deserializing an incoming payload produces a <code>SendEmailRequestIn</code>:
+</p>
+
+<pre data-lang="rust"><code>pub trait SendEmailService {
+    // Sending: the caller provides the Out form, so `from` is always set.
+    fn send_email(&amp;self, request: SendEmailRequestOut) -&gt; Result&lt;(), RpcError&gt;;
+
+    // Receiving: the payload is deserialized into the In form, so `from` may be absent.
+    fn deserialize_send_email(&amp;self, payload: &amp;[u8]) -&gt; Result&lt;SendEmailRequestIn, DecodeError&gt;;
+}</code></pre>
+
 <!-- TODO: explain generated code-->
 <!-- TODO: get impl for the deserializer-->
 
